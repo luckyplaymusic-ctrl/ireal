@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Musical Tabata · Reproductor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--rubber:#1c1d1f;--rubber-2:#26282b;--line:#3c4045;--chalk:#f4f5f2;--muted:#a9afb5;--blue:#1f5fbf;--blue-2:#3d7fe0;--yellow:#f2b705;--green:#1e9a4b;--red:#d7262e;
+  --display:"Big Shoulders Display",Impact,sans-serif;--sans:"Instrument Sans",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--rubber);color:var(--chalk);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:18px 18px 40px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;border-bottom:4px solid var(--blue);padding-bottom:12px}
+header h1{font-family:var(--display);font-weight:900;font-size:clamp(30px,5vw,44px);line-height:.95;margin:0}
+header h1 span{color:var(--yellow)}
+header p{margin:0;color:var(--muted);font-size:15px}
+.keys{display:flex;gap:6px;width:100%;margin-top:6px}.keys a{color:#d9dcdf;text-decoration:none;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;box-shadow:inset 0 0 0 2px var(--line)}.keys a.on{background:var(--blue);color:#fff;box-shadow:none}
+.board{display:grid;grid-template-columns:auto 1fr auto;gap:14px 26px;align-items:center;margin:20px 0 14px}
+.round-no{font-family:var(--display);font-weight:900;line-height:.85;text-align:center}
+.round-no b{display:block;font-size:72px}
+.round-no small{font-size:18px;color:var(--muted);letter-spacing:.02em}
+.state{min-width:0}
+.state .big{font-family:var(--display);font-weight:900;font-size:clamp(34px,6vw,58px);line-height:.95}
+.state .sub{color:var(--muted);font-size:16px;margin-top:4px}
+.nt{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:.7em;margin-right:.08em}
+.rd .nt{font-size:.85em}
+@media (max-width:640px){.rd small{display:none}.rd .long{display:none}.bar-info .hint{display:none}}
+.tempo{font-family:var(--display);font-weight:900;font-size:clamp(54px,9vw,96px);line-height:.85;color:var(--yellow);white-space:nowrap}
+.board.prep .state .big{color:var(--yellow)}
+.board.go .state .big{color:#fff}
+@media (max-width:640px){.board{grid-template-columns:auto 1fr;}.tempo{grid-column:1/-1;text-align:left}.round-no b{font-size:56px}}
+.rounds{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:16px}
+.rd{position:relative;height:40px;border-radius:8px;background:var(--rubber-2);overflow:hidden;border:none;padding:0;text-align:left}
+.rd i{position:absolute;inset:0 auto 0 0;width:0;background:var(--blue)}
+.rd span{position:relative;display:flex;justify-content:space-between;align-items:center;height:100%;padding:0 12px;font-weight:700;font-size:14px}
+.rd span b{font-family:var(--display);font-size:22px;white-space:nowrap;line-height:1}
+.rd.on{box-shadow:inset 0 0 0 2px var(--yellow)}
+.score{position:relative;background:#fff;border-radius:12px;padding:0;overflow:hidden;box-shadow:0 0 0 4px var(--rubber-2)}
+.score img{display:block;width:100%;height:auto}
+.box{position:absolute;border:3px solid #f07a1a;background:rgba(255,170,80,.22);border-radius:8px;pointer-events:none;transition:left .12s,top .12s,width .12s}
+.cur{position:absolute;width:3px;background:var(--red);border-radius:2px;pointer-events:none}
+.score.idle .box,.score.idle .cur{display:none}
+.bar-info{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin:8px 2px 18px}
+.controls{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.play{width:74px;height:74px;border-radius:50%;border:none;background:var(--blue);color:#fff;display:grid;place-items:center;flex:none}
+.play:hover{background:var(--blue-2)}
+.play svg{width:30px;height:30px}
+.seg{display:inline-flex;border-radius:999px;background:var(--rubber-2);box-shadow:inset 0 0 0 2px var(--line);overflow:hidden}
+.seg button{border:none;background:none;padding:10px 16px;font-weight:700;font-size:15px;color:#d9dcdf}
+.seg button.on{background:var(--chalk);color:var(--rubber)}
+.lbl{color:var(--muted);font-size:14px;font-weight:600}
+.btn{border:none;background:var(--rubber-2);box-shadow:inset 0 0 0 2px var(--line);border-radius:999px;padding:10px 16px;font-weight:700;font-size:15px}
+.btn:hover{box-shadow:inset 0 0 0 2px var(--chalk)}
+.time{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
+.seek{width:100%;margin:16px 0 4px;accent-color:var(--blue)}
+.tip{color:var(--muted);font-size:14px;margin-top:14px}
+.err{color:#ffb3b3}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Musical Tabata 1 · <span id="keyName">Escala de Fa mayor</span></h1>
+    <p id="keySub">Clave de fa · 4 rondas a ♩ 40, 45, 50 y 55</p>
+    <nav class="keys" id="keys"></nav>
+  </header>
+
+  <div class="board" id="board">
+    <div class="round-no"><b id="rNo">1</b><small>de 4</small></div>
+    <div class="state"><div class="big" id="stBig">Pulsa play</div><div class="sub" id="stSub">9 s de preparación antes de la primera ronda</div></div>
+    <div class="tempo" id="tempo"><span class="nt">♩</span>40</div>
+  </div>
+
+  <div class="rounds" id="rounds"></div>
+
+  <div class="score idle" id="score"><img id="scoreImg" alt="Partitura de la escala"><div class="box" id="box"></div><div class="cur" id="cur"></div></div>
+  <div class="bar-info"><span id="barInfo">Compás – de 8</span><span class="hint">Toca una ronda para empezar desde su preparación</span></div>
+
+  <div class="controls">
+    <button class="play" id="play" aria-label="Reproducir">
+      <svg id="iP" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      <svg id="iS" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+    </button>
+    <div class="seg" role="group" aria-label="Pista">
+      <button id="tG" class="on">Con guía</button><button id="tB">Solo base</button>
+    </div>
+    <button class="btn" id="again">⟲ Repetir ronda</button>
+    <span class="time" id="time">0:00 / 4:04</span>
+  </div>
+  <input class="seek" type="range" id="seek" min="0" max="1000" value="0" aria-label="Posición">
+  <p class="tip" id="tip">La pantalla se mantiene encendida mientras suena. Cambia entre «Con guía» y «Solo base» sin perder el sitio.</p>
+</div>
+
+<audio id="aG" preload="auto"></audio>
+<audio id="aB" preload="auto"></audio>
+<script>
+// ---------- Datos ----------
+// Tiempos medidos en el vídeo (iguales para todas las tonalidades del Tabata 1):
+// 9 s de preparación; cada ronda = 8 compases de 4/4; entre rondas, 16 pulsos de preparación al tempo siguiente.
+const ROUNDS = (() => {
+  const bpms = [40, 45, 50, 55], out = []; let t = 9;
+  bpms.forEach((bpm, i) => { if (i) t += 16 * 60 / bpm; out.push({ t, bpm, end: t + 32 * 60 / bpm }); t = out[i].end; });
+  return out;
+})();
+// Recuadros de los 4 compases de la partitura, en % de la imagen (1380 × 344).
+const W = 1380, H = 344;
+const toPct = list => list.map(([x0, x1, y0, y1]) => ({ x0: x0 / W * 100, x1: x1 / W * 100, y0: y0 / H * 100, y1: y1 / H * 100 }));
+const KEYS = {
+  fa: { name: 'Escala de Fa mayor', sub: 'Clave de fa · 4 rondas a ♩ 40, 45, 50 y 55', guia: 'fa-guia.mp3', base: 'fa-base.mp3', score: 'fa-score.png',
+        boxes: [[132, 767, 38, 145], [768, 1337, 38, 145], [128, 761, 200, 313], [762, 1335, 200, 313]] },
+  mi: { name: 'Escala de Mi mayor', sub: 'Clave de fa · 4 rondas a ♩ 40, 45, 50 y 55', guia: 'mi-guia.mp3', base: null, score: 'mi-score.png',
+        boxes: [[176, 767, 24, 175], [762, 1353, 24, 175], [176, 767, 172, 323], [762, 1353, 172, 323]] }
+};
+
+// ---------- Estado ----------
+const $ = id => document.getElementById(id);
+const tracks = { G: $('aG'), B: $('aB') };
+let A = tracks.G, lock = null;
+const key = KEYS[(location.hash || '').slice(1)] || KEYS.fa;
+$('keyName').textContent = key.name; $('keySub').textContent = key.sub;
+const BOXES = toPct(key.boxes);
+$('scoreImg').src = key.score; tracks.G.src = key.guia; if (key.base) tracks.B.src = key.base; else { $('tB').disabled = true; $('tB').title = 'La versión solo base de esta tonalidad llegará pronto'; $('tB').style.opacity = .4; }
+
+const curKey = KEYS[(location.hash || '').slice(1)] ? location.hash.slice(1) : 'fa';
+Object.entries(KEYS).forEach(([k, v]) => { const a = document.createElement('a'); a.href = '#' + k; a.textContent = v.name.replace('Escala de ', ''); if (k === curKey) a.className = 'on'; $('keys').appendChild(a); });
+addEventListener('hashchange', () => location.reload());
+ROUNDS.forEach((r, i) => {
+  const b = document.createElement('button'); b.className = 'rd'; b.innerHTML = `<i></i><span><span><em class="long" style="font-style:normal">Ronda&nbsp;</em>${i + 1}</span><b>${r.bpm}<small style="font-size:12px;font-family:var(--sans);font-weight:600;color:#c9cdd1"> ppm</small></b></span>`;
+  b.onclick = () => jumpRound(i); $('rounds').appendChild(b);
+});
+const rdEls = [...document.querySelectorAll('.rd')];
+
+function where(t) {
+  for (let i = 0; i < ROUNDS.length; i++) {
+    const r = ROUNDS[i];
+    const prepStart = i ? ROUNDS[i - 1].end : 0;
+    if (t < r.t) return { phase: 'prep', i, left: r.t - t, prepStart };
+    if (t < r.end) { const beat = (t - r.t) * r.bpm / 60, bar = Math.floor(beat / 4); return { phase: 'go', i, bar, f: (beat / 4) - bar, left: r.end - t }; }
+  }
+  return { phase: 'end', i: 3 };
+}
+const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+
+function draw() {
+  const t = A.currentTime, w = where(t), r = ROUNDS[w.i];
+  $('rNo').textContent = w.i + 1; $('tempo').innerHTML = '<span class="nt">♩</span>' + r.bpm;
+  const board = $('board'); board.classList.toggle('prep', w.phase === 'prep'); board.classList.toggle('go', w.phase === 'go');
+  if (w.phase === 'prep') {
+    $('stBig').textContent = A.paused && t === 0 ? 'Pulsa play' : '¡Prepárate!';
+    $('stSub').textContent = (w.i ? 'Siguiente ronda en ' : 'Empezamos en ') + Math.ceil(w.left) + ' s';
+  } else if (w.phase === 'go') {
+    $('stBig').textContent = ['¡A tope!', '¡Subimos!', '¡Sigue así!', '¡Última ronda!'][w.i];
+    $('stSub').textContent = 'Quedan ' + Math.ceil(w.left) + ' s de esta ronda';
+  } else { $('stBig').textContent = '¡Conseguido!'; $('stSub').textContent = 'Las 4 rondas hechas. Vuelve a empezar o cambia de pista.'; }
+  // rondas
+  rdEls.forEach((el, i) => {
+    const R = ROUNDS[i], p = Math.min(1, Math.max(0, (t - R.t) / (R.end - R.t)));
+    el.querySelector('i').style.width = (p * 100) + '%'; el.classList.toggle('on', i === w.i && w.phase !== 'end');
+  });
+  // partitura
+  const sc = $('score');
+  if (w.phase === 'go') {
+    sc.classList.remove('idle');
+    const b = BOXES[w.bar % 4];
+    Object.assign($('box').style, { left: b.x0 + '%', width: (b.x1 - b.x0) + '%', top: b.y0 + '%', height: (b.y1 - b.y0) + '%' });
+    Object.assign($('cur').style, { left: (b.x0 + w.f * (b.x1 - b.x0)) + '%', top: (b.y0 + 4) + '%', height: (b.y1 - b.y0 - 8) + '%' });
+    $('barInfo').textContent = 'Compás ' + (w.bar + 1) + ' de 8';
+  } else { sc.classList.add('idle'); $('barInfo').textContent = 'Compás – de 8'; }
+  $('time').textContent = fmt(t) + ' / ' + fmt(A.duration || 244);
+  if (!dragging && A.duration) $('seek').value = Math.round(1000 * t / A.duration);
+}
+function loop() { draw(); requestAnimationFrame(loop); }
+
+// ---------- Controles ----------
+function setPlay(on) { $('iP').style.display = on ? 'none' : ''; $('iS').style.display = on ? '' : 'none'; $('play').setAttribute('aria-label', on ? 'Pausa' : 'Reproducir'); }
+async function wake(on) { try { if (on && 'wakeLock' in navigator && !lock) { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => lock = null); } if (!on && lock) { lock.release(); lock = null; } } catch (e) {} }
+async function play() { try { await A.play(); setPlay(true); wake(true); } catch (e) { setPlay(false); } }
+function pause() { A.pause(); setPlay(false); wake(false); }
+$('play').onclick = () => A.paused ? play() : pause();
+function setTrack(k) {
+  const nx = tracks[k]; if (nx === A) return;
+  const was = !A.paused; nx.currentTime = A.currentTime; A.pause(); A = nx; if (was) A.play().catch(() => setPlay(false));
+  $('tG').classList.toggle('on', k === 'G'); $('tB').classList.toggle('on', k === 'B');
+}
+$('tG').onclick = () => setTrack('G'); $('tB').onclick = () => setTrack('B');
+function jumpRound(i) { A.currentTime = i ? ROUNDS[i - 1].end : 0; draw(); if (A.paused) play(); }
+$('again').onclick = () => { const w = where(A.currentTime); jumpRound(w.phase === 'end' ? 3 : w.i); };
+let dragging = false;
+$('seek').addEventListener('input', e => { dragging = true; if (A.duration) A.currentTime = A.duration * e.target.value / 1000; draw(); });
+$('seek').addEventListener('change', () => dragging = false);
+Object.values(tracks).forEach(a => {
+  a.addEventListener('ended', () => { setPlay(false); wake(false); });
+  a.addEventListener('error', () => { $('tip').innerHTML = '<span class="err">No se pudo cargar el audio. Recarga la página.</span>'; });
+});
+document.addEventListener('keydown', e => { if (e.code === 'Space' && e.target.tagName !== 'INPUT') { e.preventDefault(); A.paused ? play() : pause(); } });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !A.paused) wake(true); });
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
