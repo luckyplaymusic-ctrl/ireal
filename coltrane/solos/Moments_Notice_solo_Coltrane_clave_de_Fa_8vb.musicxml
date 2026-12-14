@@ -26,12 +26,12 @@
     </scaling>
   </defaults>
   <part-list>
-    <score-part id="P8aabfae348f2768702ce2d4fe8ae3214">
+    <score-part id="P707a0a871111b7a3057712bafb09c5cc">
       <part-name />
     </score-part>
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="P8aabfae348f2768702ce2d4fe8ae3214">
+  <part id="P707a0a871111b7a3057712bafb09c5cc">
     <!--========================= Measure 0 ==========================-->
     <measure implicit="no" number="0">
       <attributes>
@@ -218,6 +218,7 @@
     </measure>
     <!--========================= Measure 4 ==========================-->
     <measure implicit="no" number="4">
+      <print new-system="yes" />
       <harmony>
         <root>
           <root-step>D</root-step>
@@ -402,6 +403,7 @@
     </measure>
     <!--========================= Measure 8 ==========================-->
     <measure implicit="no" number="8">
+      <print new-system="yes" />
       <harmony>
         <root>
           <root-step>C</root-step>
@@ -583,6 +585,7 @@
     </measure>
     <!--========================= Measure 12 =========================-->
     <measure implicit="no" number="12">
+      <print new-system="yes" />
       <harmony>
         <root>
           <root-step>G</root-step>
@@ -762,6 +765,7 @@
     </measure>
     <!--========================= Measure 16 =========================-->
     <measure implicit="no" number="16">
+      <print new-system="yes" />
       <harmony>
         <root>
           <root-step>G</root-step>
@@ -907,6 +911,7 @@
     </measure>
     <!--========================= Measure 20 =========================-->
     <measure implicit="no" number="20">
+      <print new-system="yes" />
       <harmony>
         <root>
           <root-step>E</root-step>
@@ -1118,6 +1123,7 @@
     </measure>
     <!--========================= Measure 24 =========================-->
     <measure implicit="no" number="24">
+      <print new-system="yes" />
       <harmony>
         <root>
           <root-step>D</root-step>
@@ -1343,6 +1349,7 @@
     </measure>
     <!--========================= Measure 28 =========================-->
     <measure implicit="no" number="28">
+      <print new-system="yes" />
       <harmony>
         <root>
           <root-step>C</root-step>
@@ -1525,6 +1532,7 @@
     </measure>
     <!--========================= Measure 32 =========================-->
     <measure implicit="no" number="32">
+      <print new-system="yes" />
       <harmony>
         <root>
           <root-step>G</root-step>
@@ -1770,6 +1778,7 @@
     </measure>
     <!--========================= Measure 36 =========================-->
     <measure implicit="no" number="36">
+      <print new-system="yes" />
       <barline location="left">
         <bar-style>light-light</bar-style>
       </barline>
@@ -2077,6 +2086,7 @@
     </measure>
     <!--========================= Measure 40 =========================-->
     <measure implicit="no" number="40">
+      <print new-system="yes" />
       <note>
         <pitch>
           <step>E</step>
@@ -2238,6 +2248,7 @@
     </measure>
     <!--========================= Measure 42 =========================-->
     <measure implicit="no" number="42">
+      <print new-system="yes" />
       <harmony>
         <root>
           <root-step>F</root-step>
@@ -2428,6 +2439,7 @@
     </measure>
     <!--========================= Measure 46 =========================-->
     <measure implicit="no" number="46">
+      <print new-system="yes" />
       <harmony>
         <root>
           <root-step>E</root-step>
@@ -2772,6 +2784,7 @@
     </measure>
     <!--========================= Measure 50 =========================-->
     <measure implicit="no" number="50">
+      <print new-system="yes" />
       <harmony>
         <root>
           <root-step>B</root-step>
@@ -3121,6 +3134,7 @@
     </measure>
     <!--========================= Measure 54 =========================-->
     <measure implicit="no" number="54">
+      <print new-system="yes" />
       <harmony>
         <root>
           <root-step>A</root-step>
@@ -3486,6 +3500,7 @@
     </measure>
     <!--========================= Measure 58 =========================-->
     <measure implicit="no" number="58">
+      <print new-system="yes" />
       <harmony>
         <root>
           <root-step>F</root-step>
@@ -3851,6 +3866,7 @@
     </measure>
     <!--========================= Measure 62 =========================-->
     <measure implicit="no" number="62">
+      <print new-system="yes" />
       <harmony>
         <root>
           <root-step>E</root-step>
@@ -4293,6 +4309,7 @@
     </measure>
     <!--========================= Measure 66 =========================-->
     <measure implicit="no" number="66">
+      <print new-system="yes" />
       <harmony>
         <root>
           <root-step>B</root-step>
@@ -4722,6 +4739,7 @@
     </measure>
     <!--========================= Measure 70 =========================-->
     <measure implicit="no" number="70">
+      <print new-system="yes" />
       <harmony>
         <root>
           <root-step>F</root-step>
@@ -4986,6 +5004,7 @@
     </measure>
     <!--========================= Measure 74 =========================-->
     <measure implicit="no" number="74">
+      <print new-system="yes" />
       <harmony>
         <root>
           <root-step>F</root-step>
@@ -5323,6 +5342,7 @@
     </measure>
     <!--========================= Measure 78 =========================-->
     <measure implicit="no" number="78">
+      <print new-system="yes" />
       <note>
         <pitch>
           <step>E</step>
@@ -5503,6 +5523,7 @@
     </measure>
     <!--========================= Measure 80 =========================-->
     <measure implicit="no" number="80">
+      <print new-system="yes" />
       <harmony>
         <root>
           <root-step>F</root-step>
@@ -5952,6 +5973,7 @@
     </measure>
     <!--========================= Measure 84 =========================-->
     <measure implicit="no" number="84">
+      <print new-system="yes" />
       <harmony>
         <root>
           <root-step>E</root-step>
@@ -6422,6 +6444,7 @@
     </measure>
     <!--========================= Measure 88 =========================-->
     <measure implicit="no" number="88">
+      <print new-system="yes" />
       <harmony>
         <root>
           <root-step>B</root-step>
@@ -6766,6 +6789,7 @@
     </measure>
     <!--========================= Measure 92 =========================-->
     <measure implicit="no" number="92">
+      <print new-system="yes" />
       <barline location="left">
         <bar-style>light-light</bar-style>
       </barline>
@@ -7194,6 +7218,7 @@
     </measure>
     <!--========================= Measure 96 =========================-->
     <measure implicit="no" number="96">
+      <print new-system="yes" />
       <harmony>
         <root>
           <root-step>F</root-step>
@@ -7582,6 +7607,7 @@
     </measure>
     <!--======================== Measure 100 =========================-->
     <measure implicit="no" number="100">
+      <print new-system="yes" />
       <harmony>
         <root>
           <root-step>E</root-step>
@@ -7955,6 +7981,7 @@
     </measure>
     <!--======================== Measure 104 =========================-->
     <measure implicit="no" number="104">
+      <print new-system="yes" />
       <harmony>
         <root>
           <root-step>B</root-step>
@@ -8236,6 +8263,7 @@
     </measure>
     <!--======================== Measure 108 =========================-->
     <measure implicit="no" number="108">
+      <print new-system="yes" />
       <harmony>
         <root>
           <root-step>F</root-step>
@@ -8450,6 +8478,7 @@
     </measure>
     <!--======================== Measure 112 =========================-->
     <measure implicit="no" number="112">
+      <print new-system="yes" />
       <barline location="left">
         <bar-style>dotted</bar-style>
       </barline>
@@ -8915,6 +8944,7 @@
     </measure>
     <!--======================== Measure 116 =========================-->
     <measure implicit="no" number="116">
+      <print new-system="yes" />
       <harmony>
         <root>
           <root-step>E</root-step>
@@ -9101,6 +9131,7 @@
     </measure>
     <!--======================== Measure 118 =========================-->
     <measure implicit="no" number="118">
+      <print new-system="yes" />
       <barline location="left">
         <bar-style>light-light</bar-style>
       </barline>
@@ -9471,6 +9502,7 @@
     </measure>
     <!--======================== Measure 122 =========================-->
     <measure implicit="no" number="122">
+      <print new-system="yes" />
       <harmony>
         <root>
           <root-step>D</root-step>
@@ -9837,6 +9869,7 @@
     </measure>
     <!--======================== Measure 126 =========================-->
     <measure implicit="no" number="126">
+      <print new-system="yes" />
       <harmony>
         <root>
           <root-step>C</root-step>
@@ -10193,6 +10226,7 @@
     </measure>
     <!--======================== Measure 130 =========================-->
     <measure implicit="no" number="130">
+      <print new-system="yes" />
       <harmony>
         <root>
           <root-step>G</root-step>
@@ -10522,6 +10556,7 @@
     </measure>
     <!--======================== Measure 134 =========================-->
     <measure implicit="no" number="134">
+      <print new-system="yes" />
       <harmony>
         <root>
           <root-step>E</root-step>
@@ -10901,6 +10936,7 @@
     </measure>
     <!--======================== Measure 138 =========================-->
     <measure implicit="no" number="138">
+      <print new-system="yes" />
       <harmony>
         <root>
           <root-step>D</root-step>
@@ -11219,6 +11255,7 @@
     </measure>
     <!--======================== Measure 142 =========================-->
     <measure implicit="no" number="142">
+      <print new-system="yes" />
       <harmony>
         <root>
           <root-step>C</root-step>
@@ -11650,6 +11687,7 @@
     </measure>
     <!--======================== Measure 146 =========================-->
     <measure implicit="no" number="146">
+      <print new-system="yes" />
       <harmony>
         <root>
           <root-step>G</root-step>
@@ -11987,6 +12025,7 @@
     </measure>
     <!--======================== Measure 150 =========================-->
     <measure implicit="no" number="150">
+      <print new-system="yes" />
       <harmony>
         <root>
           <root-step>G</root-step>
@@ -12342,6 +12381,7 @@
     </measure>
     <!--======================== Measure 154 =========================-->
     <measure implicit="no" number="154">
+      <print new-system="yes" />
       <harmony>
         <root>
           <root-step>E</root-step>
