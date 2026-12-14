@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semidisminuida y Coltrane</title>
+<meta name="claude:search" content="Material de estudio de jazz sobre la escala semidisminuida (locria y locria ♮2) con ejercicios en los 12 tonos en partitura y audio, y guía de Moment's Notice y Blue Train de John Coltrane y de Misty. Página azul intenso con partitura interactiva, cambio de clave e instrumento, tablas y plan de estudio.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0f22);--ink:light-dark(#10131c,#e9edf7);--mut:light-dark(#4a5162,#a7b0c6);--blue:#1638c9;--blue2:light-dark(#e9eeff,#141d40);--line:light-dark(#dde2ee,#26304f);--red:#e8432f;--card:light-dark(#f6f8fd,#111833)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,6vw,52px);font-weight:800}
+h2{font-size:clamp(26px,4vw,36px);font-weight:800;margin-bottom:12px}
+h3{font-size:19px;font-weight:600;margin:18px 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.hero{background:var(--blue);color:#fff;padding:34px 0 26px}
+.hero p{color:#dfe5ff;font-size:17px}
+.asks{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.asks a{background:#fff;color:#10131c;text-decoration:none;border-radius:22px;padding:9px 16px;font-weight:600;font-size:15px}
+.asks a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tool{background:var(--blue);padding:0 0 26px}
+.panel{background:var(--bg);border-radius:16px;padding:14px 16px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:8px}
+.ctrl label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mut);font-weight:500}
+select,button{font:600 16px Inter,sans-serif;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px}
+button{cursor:pointer}
+button.go{background:var(--red);border-color:var(--red);color:#fff;min-width:120px}
+.hint{font-size:14px;color:var(--mut);margin:4px 0 0}
+.score svg{max-width:100%}
+.score .abcjs-chord{font-family:Archivo,sans-serif;font-weight:600}
+.abcjs-note.on,.abcjs-rest.on{fill:var(--red)}
+.score{color:#10131c;background:#fff;border-radius:10px;padding:4px}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto;display:flex;gap:4px;padding:8px 0}
+.scroll a{flex:none;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px}
+.scroll a:hover{background:var(--blue2)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.box{background:var(--card);border-radius:14px;padding:16px 18px}
+.box h3{margin-top:0}
+.big{font:800 clamp(22px,3.4vw,30px) Archivo,sans-serif;color:var(--blue)}
+:root[data-theme=dark] .big{color:#8ea6ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .big{color:#8ea6ff}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td:first-child{font-weight:700;white-space:nowrap}
+.blues{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
+.blues div{background:var(--card);border-radius:10px;padding:10px 8px;font:600 17px Archivo,sans-serif;min-height:64px}
+.blues small{display:block;font:500 12px Inter;color:var(--mut)}
+.blues .hot{background:var(--red);color:#fff}.blues .hot small{color:#ffe3de}
+.cells{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.cells span{background:var(--card);border-radius:10px;padding:8px 12px;font:600 16px Archivo,sans-serif}
+.cells span.hot{background:var(--red);color:#fff}
+ol,ul{padding-left:22px;max-width:72ch}li{margin-bottom:6px}
+.steps{display:grid;gap:8px;margin:10px 0}
+.steps div{display:grid;grid-template-columns:5.5em 1fr;gap:12px;background:var(--card);border-radius:10px;padding:10px 14px}
+.steps b{color:var(--red)}
+.note{font-size:14px;color:var(--mut)}
+footer{padding:30px 0 50px;font-size:14px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:500}.stack td:empty{display:none}.blues div{font-size:14px;padding:8px 6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html{scroll-padding-top:60px}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<h1>Semidisminuida y Coltrane</h1>
+<p>Material para la clase con Antonio, hecho sobre tus partituras. Primero la escala en los 12 tonos, después dónde cae en <i>Moment's Notice</i>, <i>Blue Train</i> y <i>Misty</i>. Todo en una idea: <b>un ii–V que va a un acorde menor pide semidisminuido.</b></p>
+<div class="asks"><a href="#teoria">Escala semidisminuida</a><a href="#moments">Moment's Notice</a><a href="#bluetrain">Blue Train</a><a href="#misty">Misty</a><a href="#coltrane">Coltrane</a><a href="#plan">Plan de estudio</a></div>
+</div></header>
+
+<div class="tool"><div class="wrap"><div class="panel">
+<div class="ctrl">
+<label>Ejercicio<select id="ex"></select></label>
+<label>Instrumento<select id="inst"></select></label>
+<label>Tempo (negra)<select id="tempo"><option>60</option><option selected>80</option><option>100</option><option>120</option><option>140</option><option>160</option><option>200</option></select></label>
+<button class="go" id="play">Escuchar</button>
+</div>
+<p class="hint" id="exinfo"></p>
+<div class="score" id="score">Cargando partitura…</div>
+<p class="note">Ejercicios originales. Los de 12 tonos van en ciclo de cuartas, una línea por tono, sin armadura. El audio suena en Do (altura real) con corcheas ligeramente swing.</p>
+</div></div></div>
+
+<nav class="nav"><div class="wrap scroll"><a href="#teoria">Teoría</a><a href="#tabla">12 tonos</a><a href="#moments">Moment's Notice</a><a href="#bluetrain">Blue Train</a><a href="#misty">Misty</a><a href="#coltrane">Lenguaje Coltrane</a><a href="#escucha">Escucha</a><a href="#plan">Plan</a><a href="#antonio">Para Antonio</a></div></nav>
+
+<main class="wrap">
+<section id="teoria">
+<h2>El acorde semidisminuido (m7♭5, ø7)</h2>
+<p>Es una tríada disminuida con séptima menor: <b>1 – ♭3 – ♭5 – ♭7</b>. En Re: Re – Fa – La♭ – Do. Su trabajo casi siempre es ser el <b>ii de una tonalidad menor</b>: Dø7 → G7(♭9) → Cm.</p>
+<div class="cols">
+<div class="box"><h3>Locrio</h3><div class="big">1 ♭2 ♭3 4 ♭5 ♭6 ♭7</div><p>7º modo de la escala mayor (Re locrio = Mi♭ mayor). La ♭2 choca con la fundamental: úsala de paso, no para apoyarte. Es el sonido "de libro" del ii menor y encaja con el V7(♭9) que viene después.</p></div>
+<div class="box"><h3>Locrio ♮2</h3><div class="big">1 2 ♭3 4 ♭5 ♭6 ♭7</div><p>6º modo de la menor melódica (Re locrio ♮2 = Fa menor melódica). La 9ª natural suena más moderna y es la que se oye en el hard bop y en Coltrane. Si dudas, empieza por esta.</p></div>
+<div class="box"><h3>Mismas notas, otro nombre</h3><p><b>Dø7 = Fm6</b> (Fa La♭ Do Re): piensa "menor sexta sobre la ♭3".</p><p><b>Dø7 = B♭9 sin fundamental</b> (Re Fa La♭ Do).</p><p>Por eso un truco rápido es tocar ideas de <b>Fa menor</b> sobre Dø7: la célula 1-2-3-5 de Fm (Fa Sol La♭ Do) ya es un sonido de Coltrane.</p></div>
+</div>
+<h3>Cuándo aparece</h3>
+<ul>
+<li><b>ii–V–i menor:</b> Dø7 G7 Cm. El caso principal.</li>
+<li><b>ii–V que resuelve a un acorde menor que no es la tónica</b>, aunque el cifrado diga m7: Dm7 G7 → Cm7 se puede tocar como Dø7 G7(♭9). Esto es exactamente lo que pasa en los dos temas.</li>
+<li><b>IVm6 / ♭VII9</b> en tonalidad mayor (Fm6 en Do = Dø7), y el #IVø7 de muchos standards (F#ø7 en Do).</li>
+</ul>
+</section>
+
+<section id="tabla">
+<h2>Los 12 tonos</h2>
+<p>Ciclo de cuartas, como los ejercicios de arriba. "Sale de" te dice qué escala ya conocida tiene esas notas.</p>
+<div class="scroll" style="display:block"><table class="stack" id="t12"><thead><tr><th>Acorde</th><th>Locrio</th><th>Sale de</th><th>Locrio ♮2</th><th>Sale de</th><th>ii–V–i</th><th>Mismas notas</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="moments">
+<h2>Moment's Notice</h2>
+<p>De <i>Blue Train</i> (Blue Note, grabado el 15 de septiembre de 1957). Tu partitura es la del Real Book en clave de Fa, en <b>Mi♭ mayor</b>, tempo rápido: 16 compases con dos finales y una coda de 8. Casi todo son ii–V que se mueven por semitonos y tonos, un antecesor directo de <i>Giant Steps</i>.</p>
+<p>Cifrado de tu partitura, compás a compás. En rojo, dónde va la semidisminuida:</p>
+<div class="blues"><div>Em7 A7<small>1</small></div><div>Fm7 B♭7<small>2</small></div><div>E♭maj7<small>3</small></div><div>A♭m7 D♭7<small>4</small></div><div>Dm7 G7<small>5</small></div><div>E♭m7 A♭7<small>6</small></div><div>D♭maj7(♯11)<small>7</small></div><div class="hot">Dm7 G7<small>8 · Dø7 G7♭9 → Cm</small></div><div>Cm7 B7(♭9)<small>9</small></div><div>B♭m7 E♭7<small>10</small></div><div>A♭maj7<small>11</small></div><div>A♭m7 D♭7<small>12</small></div><div class="hot">Gm7 C7(♭13)<small>1ª · 13 · Gø7</small></div><div>A♭m7 D♭7<small>14</small></div><div>G♭6<small>15</small></div><div>Fm7 B♭7<small>16</small></div><div class="hot">Gm7 C7(♯9)<small>2ª · 13 · Gø7 → Fm</small></div><div>Fm7 B♭7<small>14</small></div><div>E♭/G<small>15</small></div><div>Fm7<small>16</small></div><div>Gm7<small>17</small></div><div>Fm7<small>18</small></div><div>E♭/G Fm7<small>19</small></div><div>Gm7 Fm7<small>20</small></div><div>E♭<small>21</small></div><div>(Fm7 B♭7)<small>22</small></div></div>
+<h3>Qué está pasando</h3>
+<ul>
+<li><b>Compases 1–3:</b> Em7 A7 es el ii–V medio tono por encima de Fm7 B♭7, que resuelve a E♭. Mismo dibujo a dos alturas: practícalo así.</li>
+<li><b>Compases 4–7:</b> A♭m7 D♭7 → Dm7 G7 → E♭m7 A♭7 → D♭maj7. Otra vez ii–V deslizándose hasta D♭.</li>
+<li><b>Compases 8–9:</b> Dm7 G7 resuelve a <b>Cm7</b>, un acorde menor. <b>Aquí va la semidisminuida:</b> tócalo como Dø7 G7(♭9), con Re locrio ♮2 (= Fa menor melódica).</li>
+<li><b>Compás 9:</b> B7(♭9) es el sustituto tritonal de F7, el V de B♭m7. Sobre Cm7 B7 puedes pensar Cm7 → F7alt.</li>
+<li><b>Compás 13:</b> los dos finales llevan Gm7 con un C7 alterado (♭13 en la 1ª, ♯9 en la 2ª). En la 2ª va a <b>Fm7</b>: tócalo como Gø7 C7alt, con Sol locrio ♮2 (= Si♭ menor melódica). En la 1ª engaña y va a A♭m7, pero el C7(♭13) sigue pidiendo el mismo sonido.</li>
+<li><b>Coda:</b> E♭/G, Fm7 y Gm7 alternando son E♭ mayor por grados conjuntos (I, ii, iii). Toca la melodía tal cual y escucha.</li>
+</ul>
+<h3>Cómo estudiarlo</h3>
+<ol>
+<li>Toca solo las fundamentales con el disco, después las guías (3ª y 7ª) a negras, a tempo lento.</li>
+<li>Una célula 1-2-3-5 por acorde (ejercicio <i>Moment's Notice 1</i>). Cuando salga, cambia a 5-3-2-1 y a 3-5-7-9.</li>
+<li>Trabaja aparte los ii–V a menor con <i>Moment's Notice 2</i> y el ejercicio de 12 tonos "ii–V–i menor".</li>
+<li>Toca el tema de memoria con el disco antes de improvisar. Las armonías se aprenden por la melodía.</li>
+</ol>
+<h3>El solo de Coltrane (3 coros), en números</h3>
+<p>Transcrito del Omnibook y pasado a Do, clave de Fa (PDF y MusicXML en tus archivos, en altura real y 8vb). Contando las 679 notas atacadas del solo según el acorde que suena:</p>
+<ul>
+<li><b>Sobre los m7</b> (los ii): ♭3, 5, 1 y 9ª mandan (15–18% cada una). La ♭5 sale solo un 1%: aquí Coltrane toca dórico con 9ª natural. <b>No hay semidisminuidos en este tema</b>, así que el ø lo trabajas en <i>Blue Train</i> y en los ejercicios.</li>
+<li><b>Sobre los 7</b> (los V): 3ª, fundamental y ♭7 (13–15%), con 13ª y 11ª de paso. Tensión alterada poca: ♭13 un 7% y ♭9 un 1%.</li>
+<li><b>Sobre los maj7</b>: 3ª, 5ª, 9ª y 7M. Suena muy "dentro".</li>
+<li>Células 1-2-3-5 completas solo 7 veces. Lo que más hace son escalas y arpegios en corcheas que caen en la 3ª del acorde nuevo.</li>
+</ul>
+<p><b>Comparado con Blue Train:</b> en el blues hay espacio, frases repetidas y alteraciones claras (Re♭ sobre C7, la ♭9). En <i>Moment's Notice</i> los acordes cambian cada dos tiempos y él toca mucho más diatónico: lo que importa es enlazar bien, no alterar.</p>
+</section>
+
+<section id="bluetrain">
+<h2>Blue Train</h2>
+<p>Tu partitura (Real Book, clave de Fa) lo escribe como un <b>blues menor en Do menor</b>, con armadura de tres bemoles. El color del tema está entre Do menor y Mi♭: por eso otras fuentes lo cifran como blues en E♭ con un E♭7(♯9), que tiene a la vez Sol y Sol♭. Para estudiar, quédate con la de tu partitura.</p>
+<p>Cambios de tu partitura. En rojo, dónde va la semidisminuida:</p>
+<div class="blues"><div>Cm7<small>1</small></div><div>Cm7<small>2</small></div><div>Cm7<small>3</small></div><div class="hot">Cm7<small>4 · Gø7 C7alt → Fm</small></div><div>Fm<small>5</small></div><div>Fm<small>6</small></div><div>Cm<small>7</small></div><div class="hot">Cm<small>8 · Aø7 D7alt → Gm</small></div><div>Gm<small>9</small></div><div>(Fm7 B♭7)<small>10</small></div><div>Cm<small>1ª · 11</small></div><div class="hot">(Fm7 B♭7)<small>1ª · 12 · o Dø7 G7alt → Cm</small></div><div class="hot">Cø7<small>2ª · 11 · escrito en tu partitura</small></div><div>Cm<small>2ª · 12</small></div></div>
+<ul>
+<li><b>Final de la 2ª casilla: Cø7.</b> La semidisminuida ya está escrita. Es Do menor con la ♭5 (Sol♭), la blue note. Toca Do locrio ♮2 (= Mi♭ menor melódica) y apóyate en el Sol♭.</li>
+<li><b>Compás 4:</b> el paso clásico del blues menor. Cm7 → Gø7 C7alt → Fm. Es un ii–V a Fa menor.</li>
+<li><b>Compás 8:</b> Aø7 D7alt prepara el Gm del compás 9.</li>
+<li><b>Compás 12 (vuelta):</b> en vez de Fm7 B♭7 puedes tocar Dø7 G7alt → Cm, la vuelta de blues menor de toda la vida. Pregunta a Antonio cuál quiere.</li>
+</ul>
+<p>Ejercicio en el selector: <i>Blue Train · compases 4–5 y 12</i>. En los 12 tonos tienes el ii–V–i menor en Sol (Gø7 C7 Fm), La (Aø7 D7 Gm) y Re (Dø7 G7 Cm).</p>
+<h3>Qué hacen Coltrane y Fuller en sus solos</h3>
+<p>Datos sacados de las transcripciones de la Weimar Jazz Database. Ellos tocan sobre el blues en Mi♭ del disco: el C7 del compás 8 va a Fm7 y el B♭7 del compás 10 vuelve a E♭.</p>
+<ul>
+<li><b>Coltrane, compás 8 (C7):</b> toca el <b>Re♭</b> (♭9) en los 7 primeros chorus. Mi Sol Si♭ Re♭ es C7(♭9), y Re♭ es la ♭5 de Gø7: el sonido de ii–V menor hacia Fm del que hablamos arriba.</li>
+<li><b>Coltrane, compás 10 (B♭7):</b> Si (do♭), Re♭ y Sol♭ (♭9, ♯9 y ♭13) en casi todos los chorus. Es B♭7alt, el V de un ii–V menor (Fø7 B♭7alt).</li>
+<li><b>Coltrane, células:</b> 1-2-3-5 y 5-3-2-1 por todo el solo. Por ejemplo, 1-2-3-5 de E♭ al empezar el chorus 4, sobre C7 en el compás 8 del chorus 4, y 1-2-3-5 de A♭ (la ♭3 de Fm) en el compás 9 de los chorus 3 y 5.</li>
+<li><b>Fuller, compás 8:</b> toca Gm7 C7 y mete el <b>La♭</b> sobre Gm7 (chorus 1, 3 y 4). Es la ♭2 de Sol locrio: suena a Gø, no a Gm. Muy buen ejemplo para trombón.</li>
+</ul>
+<p><b>Para trombón:</b> en este disco toca <b>Curtis Fuller</b>. Sus solos de <i>Blue Train</i> y <i>Moment's Notice</i> son lo primero que yo transcribiría: mismo instrumento, mismo registro y el mismo lenguaje que Coltrane. El solo de Coltrane en <i>Blue Train</i> está en la Weimar Jazz Database (8 chorus, unos 141 de negra).</p>
+</section>
+
+<section id="misty">
+<h2>Misty</h2>
+<p>De Erroll Garner. Tu partitura es la versión de Ella Fitzgerald, en <b>Do mayor</b> y clave de Sol: forma A–A–B–A, balada. No va de Coltrane, pero la semidisminuida aparece igual, aunque escondida.</p>
+<div class="blues"><div>C<small>1</small></div><div>Gm9 C13<small>2</small></div><div>F<small>3</small></div><div class="hot">Fm9 B♭13<small>4 · Fm6 = Dø7</small></div><div>C Am7<small>5</small></div><div>Dm7 G7<small>6</small></div><div class="hot">E7 A7<small>7 · Bø7 E7♭9</small></div><div>D9 G13<small>8</small></div></div>
+<p class="note">A1. La A2 es igual salvo el final (C6 G9sus4 | C6). La A3 acaba en C6 y sigue con la coda.</p>
+<div class="blues"><div>Gm7<small>B · 1</small></div><div class="hot">Gm7 C7(♭9)<small>2 · Gø7 posible</small></div><div>F<small>3</small></div><div>F6<small>4</small></div><div class="hot">F♯m7<small>5 · F♯ø7</small></div><div class="hot">B7<small>6 · B7♭9</small></div><div>D7<small>7</small></div><div>G7 C♯dim<small>8</small></div></div>
+<p class="note">Puente. Después, en tu versión, hay un compás de Dm7 G13 antes de la A3.</p>
+<ul>
+<li><b>Compás 4, Fm9 B♭13:</b> es el iv menor de Do con su ♭VII7 (la "puerta de atrás" a C). Fm6 tiene las mismas notas que <b>Dø7</b>: aquí la semidisminuida suena sin estar escrita. Toca Fa menor melódica (= Re locrio ♮2) y llega a la 3ª de C (Mi).</li>
+<li><b>Compás 7, E7 A7:</b> E7 es el dominante de Am. Si quieres más movimiento, ponle delante su ii menor: <b>Bø7 E7(♭9)</b>.</li>
+<li><b>Puente, F♯m7 B7:</b> un ii–V a Mi que no resuelve (va a D7). Tocarlo como <b>F♯ø7 B7(♭9)</b> le da el color oscuro de balada.</li>
+<li><b>Puente, Gm7 C7(♭9):</b> la ♭9 ya está escrita. Gø7 C7(♭9) funciona y da tensión antes del F.</li>
+</ul>
+<p>Ejercicios en el selector: <i>Misty 1</i> (compás 4) y <i>Misty 2</i> (puente). Como es balada, tócalos lentos, con sonido de voz y sin prisa.</p>
+</section>
+
+<section id="coltrane">
+<h2>Lenguaje de Coltrane, en cinco ideas</h2>
+<div class="cols">
+<div class="box"><h3>1. Células 1-2-3-5</h3><p>Cuatro notas por acorde, en corcheas. Sobre m7 toca la célula del acorde; sobre ø7, la de la menor sobre la ♭3 (Dø7 → Fm: Fa Sol La♭ Do).</p></div>
+<div class="box"><h3>2. Arpegios hasta la 9ª</h3><p>Sube por terceras más allá de la 7ª (1-3-5-7-9) y baja por escala. Es la base de las "sheets of sound" de esta época.</p></div>
+<div class="box"><h3>3. Llegar a la 3ª</h3><p>En cada cambio, cae en la 3ª o la 7ª del acorde nuevo en el tiempo 1. Con cambios tan rápidos, esa es la forma de que se oiga la armonía.</p></div>
+<div class="box"><h3>4. Tensión en el V</h3><p>Sobre el V7 que va a menor: ♭9 y ♭13 (G7: La♭ y Mi♭). Un arpegio disminuido desde la 3ª (Si Re Fa La♭) es G7(♭9) entero.</p></div>
+<div class="box"><h3>5. La blue note</h3><p>En <i>Blue Train</i>: el Sol♭ (♭5 de Do menor, ♭3 de Mi♭), frases cortas y repetidas, y mucha nota larga con intención.</p></div>
+</div>
+</section>
+
+<section id="escucha">
+<h2>Qué escuchar</h2>
+<ul>
+<li><b>Blue Train</b> (1957): el disco entero. Con Lee Morgan (trompeta), Curtis Fuller (trombón), Kenny Drew (piano), Paul Chambers (contrabajo) y Philly Joe Jones (batería). Temas: <i>Blue Train</i>, <i>Moment's Notice</i>, <i>Locomotion</i>, <i>I'm Old Fashioned</i>, <i>Lazy Bird</i>.</li>
+<li><b>Soultrane</b> (1958): Coltrane en su época de "sheets of sound".</li>
+<li><b>Giant Steps</b> (1960): lo que viene después de <i>Moment's Notice</i>.</li>
+<li><b>Misty:</b> la grabación de Erroll Garner (1954) y la de Ella Fitzgerald, que es la de tu partitura.</li>
+<li><b>Con Miles Davis:</b> <i>Milestones</i> y <i>Kind of Blue</i>.</li>
+<li><b>Para estudiar:</b> el solo de Coltrane en <i>Blue Train</i> está en la Weimar Jazz Database, la misma fuente que usamos para la app. Lo podemos meter en el Real Dictionary of Jazz cuando quieras.</li>
+</ul>
+</section>
+
+<section id="plan">
+<h2>Plan de 2 semanas, 30 minutos al día</h2>
+<div class="steps">
+<div><b>5 min</b><span>Escala del día en 12 tonos: locrio un día, locrio ♮2 el siguiente. Lento, con buen sonido.</span></div>
+<div><b>5 min</b><span>Arpegio con 9ª y célula Coltrane en 12 tonos (ejercicios 3 y 4).</span></div>
+<div><b>8 min</b><span>ii–V–i menor A y B en 12 tonos. Cuando salgan, sin mirar la partitura.</span></div>
+<div><b>7 min</b><span>Tema del día con el disco: lunes y jueves <i>Moment's Notice</i>, martes y viernes <i>Blue Train</i>, miércoles <i>Misty</i>. Melodía de memoria y luego los ejercicios del tema.</span></div>
+<div><b>5 min</b><span>Escucha y canta 2 o 4 compases de Fuller o Coltrane. Tócalos de oído.</span></div>
+</div>
+<p class="note">Semana 1 a 60–80 de negra. Semana 2 a 100–120, y empieza a mezclar ideas propias con las células.</p>
+</section>
+
+<section id="antonio">
+<h2>Para preguntar a Antonio</h2>
+<ul>
+<li>En <i>Moment's Notice</i>, ¿tocamos la versión corta de tu Real Book (16 compases + coda) o la forma completa del disco?</li>
+<li>En <i>Blue Train</i>, ¿la vuelta del compás 12 como Fm7 B♭7 o como Dø7 G7alt?</li>
+<li>En <i>Misty</i>, ¿en Do como Ella o en Mi♭, el tono original?</li>
+<li>¿Prefiere locrio o locrio ♮2 sobre el ii menor? ¿Quiere la escala en 1 o 2 octavas?</li>
+</ul>
+</section>
+</main>
+<footer class="wrap">Cifrados: tus partituras (Real Book para <i>Moment's Notice</i> y <i>Blue Train</i>, versión de Ella Fitzgerald para <i>Misty</i>). Otras fuentes: <a href="https://jazzomat.hfm-weimar.de/dbformat/synopsis/solo218.html">Weimar Jazz Database, "Blue Train"</a> (tempo, fecha y músicos) · <a href="https://en.wikipedia.org/wiki/Blue_Train_(composition)">Wikipedia, Blue Train</a> (acorde E♭7♯9) · <a href="https://www.learnjazzstandards.com/jazz-standards/moments-notice/">Learn Jazz Standards, Moment's Notice</a>. Teoría y ejercicios: material original.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/abcjs/6.4.4/abcjs-basic-min.js"></script>
+<script>
+{
+const LET='CDEFGAB',NAT=[0,2,4,5,7,9,11];
+const P=(L,m)=>({L,m});
+const add=(p,l,s)=>P(p.L+l,p.m+s);
+const mod=(a,n)=>((a%n)+n)%n;
+const nat=L=>12*(Math.floor(L/7)+1)+NAT[mod(L,7)];
+const acc=p=>p.m-nat(p.L);
+const nm=(p,ascii)=>{const a=acc(p);return LET[mod(p.L,7)]+(a>0?(ascii?'#':'♯').repeat(a):(ascii?'b':'♭').repeat(-a))};
+function parse(s){const m=s.match(/^([A-G])(#|b)?(-?\d)$/),i=LET.indexOf(m[1]),a=m[2]=='#'?1:m[2]=='b'?-1:0,o=+m[3];return P(o*7+i,12*(o+1)+NAT[i]+a)}
+function abcP(p,bar){const o=Math.floor(p.L/7),a=acc(p);let pre='';if(a!==(bar[p.L]??0)){pre=a===0?'=':a>0?'^'.repeat(a):'_'.repeat(-a);bar[p.L]=a}let c=LET[mod(p.L,7)];c=o>=5?c.toLowerCase()+"'".repeat(o-5):c+','.repeat(4-o);return pre+c}
+const SC=[[0,0],[1,1],[1,2],[2,3],[3,5],[4,6],[5,8],[5,9],[6,10]];
+function best(p){let b=p,bs=1e9;[p,P(p.L+1,p.m),P(p.L-1,p.m)].forEach(q=>{const s=SC.reduce((t,[l,x])=>{const a=Math.abs(acc(add(q,l,x)));return t+a+(a>1?10:0)},0);if(s<bs){bs=s;b=q}});return b}
+function trName(s,iv){const m=s.match(/^([A-G])(#|b)?(.*)$/);return nm(add(parse(m[1]+(m[2]||'')+'4'),iv[0],iv[1]),true)+m[3]}
+
+const INST=[
+{id:'tbn',label:'Do, clave de Fa (trombón)',clef:'bass',iv:[0,0],lo:40},
+{id:'c',label:'Do, clave de Sol',clef:'treble',iv:[7,12],lo:55},
+{id:'bb',label:'Si♭ (trompeta, tenor)',clef:'treble',iv:[8,14],lo:55},
+{id:'eb',label:'Mi♭ (alto, barítono)',clef:'treble',iv:[5,9],lo:55}];
+const ROOTS=['C','F','Bb','Eb','G#','C#','F#','B','E','A','D','G'];
+
+// 12-key exercises: notes as [letters,semis,dur] from root (null = rest); chords [pos,[l,s],quality]
+const K12=[
+{n:'1. Escala locria',i:'1 ♭2 ♭3 4 ♭5 ♭6 ♭7. Arriba y abajo, legato y con la ♭2 de paso.',b:[{c:[[0,[0,0],'ø7']],n:[[0,0],[1,1],[2,3],[3,5],[4,6],[5,8],[6,10],[7,12]]},{n:[[6,10],[5,8],[4,6],[3,5],[2,3],[1,1],[0,0],null]}]},
+{n:'2. Escala locria ♮2',i:'Igual pero con la 9ª natural. Es la menor melódica de la ♭3.',b:[{c:[[0,[0,0],'ø7']],n:[[0,0],[1,2],[2,3],[3,5],[4,6],[5,8],[6,10],[7,12]]},{n:[[6,10],[5,8],[4,6],[3,5],[2,3],[1,2],[0,0],null]}]},
+{n:'3. Arpegio con 9ª',i:'1 ♭3 ♭5 ♭7 9 y vuelta. La 9ª natural es el color de Coltrane.',b:[{c:[[0,[0,0],'ø7']],n:[[0,0],[2,3],[4,6],[6,10],[8,14],[6,10],[4,6],[2,3]]},{n:[[0,0,4],[null,null,4]]}]},
+{n:'4. Célula Coltrane',i:'1-2-3-5 de la menor sobre la ♭3, después 1-2-♭3-♭5 desde la octava, y vuelta.',b:[{c:[[0,[0,0],'ø7']],n:[[2,3],[3,5],[4,6],[6,10],[7,12],[8,14],[9,15],[11,18]]},{n:[[9,15],[8,14],[7,12],[6,10],[4,6],[3,5],[2,3],[0,0]]}]},
+{n:'5. ii–V–i menor A (arpegios)',i:'ø7 arpegiado, V7(♭9) desde la 3ª (disminuido) y llegada a la ♭3 del menor.',b:[{c:[[0,[0,0],'ø7']],n:[[0,0],[2,3],[4,6],[6,10],[8,13],[7,12],[6,10],[4,6]]},{c:[[0,[3,5],'7(b9)']],n:[[5,9],[7,12],[9,15],[11,18],[10,17],[9,15],[8,13],[7,12]]},{c:[[0,[6,10],'m6']],n:[[8,13,6],[null,null,2]]}]},
+{n:'6. ii–V–i menor B (célula Coltrane)',i:'Sobre el ø7, la célula de la menor de la ♭3; el resto igual que la A.',b:[{c:[[0,[0,0],'ø7']],n:[[2,3],[3,5],[4,6],[6,10],[8,13],[6,10],[4,6],[2,3]]},{c:[[0,[3,5],'7(b9)']],n:[[5,9],[7,12],[9,15],[11,18],[10,17],[9,15],[8,13],[7,12]]},{c:[[0,[6,10],'m6']],n:[[8,13,6],[null,null,2]]}]}];
+
+// fixed-key tune exercises, concert pitch strings
+const FIX=[
+{n:"Moment's Notice 1 · células del arranque",i:'Mi♭ en Do. Una célula 1-2-3-5 por acorde; el mismo patrón medio tono arriba y luego abajo.',b:[{c:[[0,'Em7'],[4,'A7']],n:'E3 F#3 G3 B3 A3 B3 C#4 E4'},{c:[[0,'Fm7'],[4,'Bb7']],n:'F3 G3 Ab3 C4 Bb3 C4 D4 F4'},{c:[[0,'Ebmaj7']],n:'Eb4 D4 Bb3 G3 F3 G3 Eb3 z'}]},
+{n:"Moment's Notice 2 · el ii–V a Do menor",i:'Dm7 G7 → Cm7 tocado como Dø7 G7(♭9). Sobre Dø7, célula de Fa menor.',b:[{c:[[0,'Dø7']],n:'F3 G3 Ab3 C4 Eb4 C4 Ab3 F3'},{c:[[0,'G7(b9)']],n:'B2 D3 F3 Ab3 G3 F3 Eb3 D3'},{c:[[0,'Cm7']],n:'Eb3:6 z:2'}]},
+{n:'Blue Train · compases 4–5 y 12',i:'Do menor: Gø7 C7(♭9) → Fm7, y la vuelta Dø7 G7(♭9) → Cm.',b:[{c:[[0,'Gø7'],[4,'C7(b9)']],n:'G3 Bb3 Db4 F4 E4 Db4 Bb3 G3'},{c:[[0,'Fm7']],n:'Ab3 C4 Eb4 C4 Ab3 F3 G3 Ab3'},{c:[[0,'Dø7'],[4,'G7(b9)']],n:'F3 D3 F3 Ab3 B3 Ab3 F3 D3'},{c:[[0,'Cm7']],n:'Eb3:6 z:2'}]},
+{n:'Misty 1 · compás 4 (Fm9 B♭13 = Dø7)',i:'Do mayor. Célula de Fa menor sobre Fm9, 13ª y 7ª sobre B♭13, llegada a la 3ª de C.',b:[{c:[[0,'Fm9'],[4,'Bb13']],n:'F3 G3 Ab3 C4 D4 C4 Ab3 G3'},{c:[[0,'C']],n:'E3:6 z:2'}]},
+{n:'Misty 2 · puente (F♯ø7 B7♭9)',i:'El F♯m7 B7 del puente tocado como ii–V menor; llega a la 3ª de D7.',b:[{c:[[0,'F#ø7']],n:'F#3 A3 C4 E4 D4 C4 A3 F#3'},{c:[[0,'B7(b9)']],n:'D#3 F#3 A3 C4 B3 A3 G3 F#3'},{c:[[0,'D7']],n:'F#3:6 z:2'}]}];;
+
+const EX=[...K12.map(e=>({...e,k:1})),...FIX];
+const $=id=>document.getElementById(id);
+$('ex').innerHTML=EX.map((e,i)=>`<option value="${i}">${e.n}</option>`).join('');
+$('inst').innerHTML=INST.map((e,i)=>`<option value="${i}">${e.label}</option>`).join('');
+try{const s=JSON.parse(localStorage.getItem('ø-sel')||'{}');if(s.ex!=null&&EX[s.ex])$('ex').value=s.ex;if(s.inst!=null&&INST[s.inst])$('inst').value=s.inst}catch(e){}
+
+// build a line: bars of {c:[[pos,name]],n:[[pitch|null,d]]}; returns abc text + midi events
+function line(bars,clef){let out='',ev=[];bars.forEach(b=>{const bar={};let pos=0;const ch={};(b.c||[]).forEach(([p,s])=>ch[p]=s);
+ b.n.forEach(([p,d])=>{const sym=ch[pos]!=null?`"${ch[pos]}"`:'';out+=sym+(p?abcP(p,bar):'z')+(d>1?d:'')+(d===1&&pos%2===0?'':' ');ev.push({m:p?p.sound:null,d});pos+=d});out+='|'});return{out,ev}}
+function build(){
+ const e=EX[$('ex').value],ins=INST[$('inst').value];let abc=`X:1\nM:4/4\nL:1/8\nQ:1/4=${$('tempo').value}\nK:C clef=${ins.clef}\n`,ev=[];
+ const iv=ins.iv;
+ if(e.k){ROOTS.forEach(r=>{const cr=parse(r+'3');let w=add(cr,iv[0],iv[1]);const k=Math.ceil((ins.lo-w.m)/12);w=best(add(w,k*7,k*12));const shift=w.m-cr.m;
+  const bars=e.b.map(b=>({c:(b.c||[]).map(([pos,[l,s],q])=>[pos,nm(add(w,l,s),true)+q]),n:b.n.map(x=>{if(!x||x[0]==null)return[null,x?x[2]:1];const p=add(w,x[0],x[1]);p.sound=p.m-shift;return[p,x[2]||1]})}));
+  const L=line(bars,ins.clef);abc+=L.out+'\n';ev.push(...L.ev)})}
+ else{const bars=e.b.map(b=>({c:b.c.map(([pos,s])=>[pos,trName(s,iv)]),n:b.n.split(' ').map(t=>{const[s,d]=t.split(':');if(s==='z')return[null,+(d||1)];const c=parse(s),p=add(c,iv[0],iv[1]);p.sound=c.m;return[p,+(d||1)]})}));
+  const L=line(bars,ins.clef);abc+=L.out+'|\n';ev=L.ev}
+ $('exinfo').textContent=e.i;
+ return{abc,ev}}
+let cur,visual;
+function render(){stop();cur=build();if(!window.ABCJS){$('score').textContent='No se pudo cargar la librería de partituras.';return}
+ visual=ABCJS.renderAbc('score',cur.abc,{responsive:'resize',add_classes:true,paddingleft:0,paddingright:0})[0];
+ try{localStorage.setItem('ø-sel',JSON.stringify({ex:$('ex').value,inst:$('inst').value}))}catch(e){}}
+['ex','inst','tempo'].forEach(id=>$(id).addEventListener('change',render));
+
+let ctx,timers=[],playing=false;
+function stop(){timers.forEach(clearTimeout);timers=[];playing=false;$('play').textContent='Escuchar';document.querySelectorAll('#score .on').forEach(n=>n.classList.remove('on'))}
+$('play').addEventListener('click',()=>{if(playing){stop();return}
+ try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch(e){return}
+ playing=true;$('play').textContent='Parar';
+ const q=60/+$('tempo').value,sw=[q*0.6,q*0.4];let t=ctx.currentTime+0.15,beat=0;
+ const els=[...document.querySelectorAll('#score .abcjs-note, #score .abcjs-rest')];
+ cur.ev.forEach((e,i)=>{let dur=0;for(let k=0;k<e.d;k++){dur+=sw[(beat+k)%2]}
+  if(e.m!=null){const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=440*2**((e.m-69)/12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.25,t+0.015);g.gain.exponentialRampToValueAtTime(0.001,t+dur*0.95);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+dur)}
+  const ms=(t-ctx.currentTime)*1000;timers.push(setTimeout(()=>{els.forEach(n=>n.classList.remove('on'));els[i]?.classList.add('on')},ms));
+  t+=dur;beat+=e.d});
+ timers.push(setTimeout(stop,(t-ctx.currentTime)*1000+200))});
+
+// table
+$('t12').querySelector('tbody').innerHTML=ROOTS.map(r=>{const p=best(parse(r+'3')),sc=st=>st.map(([l,s])=>nm(add(p,l,s))).join(' ');
+ const loc=sc([[0,0],[1,1],[2,3],[3,5],[4,6],[5,8],[6,10]]),loc2=sc([[0,0],[1,2],[2,3],[3,5],[4,6],[5,8],[6,10]]);
+ return`<tr><td>${nm(p)}ø7</td><td>${loc}</td><td>${nm(add(p,1,1))} mayor</td><td>${loc2}</td><td>${nm(add(p,2,3))} menor mel.</td><td>${nm(p)}ø7 ${nm(add(p,3,5))}7 ${nm(add(p,6,10))}m</td><td>${nm(add(p,2,3))}m6 · ${nm(add(p,5,8))}9</td></tr>`}).join('');
+
+if(window.ABCJS)render();else window.addEventListener('load',render);
+}
+</script>
+</body>
+</html>
